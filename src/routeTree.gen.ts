@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BallotRouteImport } from './routes/ballot'
+import { Route as ResultsRouteImport } from './routes/results'
 import { Route as VoteRouteImport } from './routes/vote'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BallotRoute = BallotRouteImport.update({
+  id: '/ballot',
+  path: '/ballot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultsRoute = ResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VoteRoute = VoteRouteImport.update({
@@ -25,27 +43,39 @@ const VoteRoute = VoteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/ballot': typeof BallotRoute
+  '/results': typeof ResultsRoute
   '/vote': typeof VoteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/ballot': typeof BallotRoute
+  '/results': typeof ResultsRoute
   '/vote': typeof VoteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/ballot': typeof BallotRoute
+  '/results': typeof ResultsRoute
   '/vote': typeof VoteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/vote'
+  fullPaths: '/' | '/auth' | '/ballot' | '/results' | '/vote'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/vote'
-  id: '__root__' | '/' | '/vote'
+  to: '/' | '/auth' | '/ballot' | '/results' | '/vote'
+  id: '__root__' | '/' | '/auth' | '/ballot' | '/results' | '/vote'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  BallotRoute: typeof BallotRoute
+  ResultsRoute: typeof ResultsRoute
   VoteRoute: typeof VoteRoute
 }
 
@@ -56,6 +86,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ballot': {
+      id: '/ballot'
+      path: '/ballot'
+      fullPath: '/ballot'
+      preLoaderRoute: typeof BallotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/results': {
+      id: '/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof ResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vote': {
@@ -70,6 +121,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  BallotRoute: BallotRoute,
+  ResultsRoute: ResultsRoute,
   VoteRoute: VoteRoute,
 }
 export const routeTree = rootRouteImport
