@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the in-progress learner ballot in tab-local storage, submit through the atomic ballot RPC, and replace the draft with a receipt flag on success so neither the code nor the selections remain in the tab.

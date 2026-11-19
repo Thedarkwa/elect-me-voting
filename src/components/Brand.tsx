@@ -12,7 +12,7 @@ export function Brand({ light = false }: { light?: boolean }) {
   );
 }
 
-export function CandidatePhoto({ url, name, className = "size-20" }: { url?: string; name: string; className?: string }) {
+export function CandidatePhoto({ url, name, className = "size-20" }: { url?: string | undefined; name: string; className?: string }) {
   return url ? (
     <img src={url} alt={name} className={`${className} rounded-full object-cover`} />
   ) : (

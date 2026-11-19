@@ -48,6 +48,24 @@ export async function fetchBallot(electionId: string) {
 }
 export type BallotPosition = Awaited<ReturnType<typeof fetchBallot>>[number];
 
+export async function fetchElectionBallot(electionId: string) {
+  const [election, positions] = await Promise.all([
+    supabase.from("elections").select("*").eq("id", electionId).maybeSingle(),
+    fetchBallot(electionId),
+  ]);
+  if (election.error) throw election.error;
+  return { election: election.data, positions: positions.filter((p) => p.candidates.length > 0) };
+}
+
+export function ballotChoices(positions: BallotPosition[], selections: Record<string, string>) {
+  const rows = positions.map((position) => ({
+    position,
+    candidate: position.candidates.find((candidate) => candidate.id === selections[position.id]),
+  }));
+  const completed = rows.filter(({ candidate }) => candidate).length;
+  return { rows, completed, complete: rows.length > 0 && completed === rows.length };
+}
+
 /** Photos live in a private bucket; resolve stored paths to signed URLs. */
 export function usePhotoUrls(paths: (string | null | undefined)[]) {
   const key = paths.filter(Boolean).join("|");
@@ -77,8 +95,33 @@ export type VoterSession = { code: string; electionId: string; selections: Recor
 export const voterSession = {
   get(): VoterSession | null {
     if (typeof window === "undefined") return null;
-    try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch { return null; }
+    try {
+      const value = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      return typeof value?.code === "string" && typeof value.electionId === "string" &&
+        value.selections && typeof value.selections === "object" ? value : null;
+    } catch { return null; }
   },
   set(v: VoterSession) { sessionStorage.setItem(KEY, JSON.stringify(v)); },
-  clear() { sessionStorage.removeItem(KEY); },
+  confirm() { sessionStorage.setItem(KEY, JSON.stringify({ submitted: true })); },
+  isConfirmed() {
+    try { return JSON.parse(sessionStorage.getItem(KEY) || "null")?.submitted === true; }
+    catch { return false; }
+  },
 };
+
+export async function submitVoterBallot(session: VoterSession) {
+  let response;
+  try {
+    response = await supabase.rpc("submit_ballot", {
+      _code: session.code,
+      _selections: session.selections,
+    });
+  } catch {
+    return "We couldn’t confirm your submission. Please try again with the same code.";
+  }
+  const result = response.data as { ok?: boolean; error?: string } | null;
+  if (response.error || !result) return "We couldn’t confirm your submission. Please try again with the same code.";
+  if (!result.ok) return result.error ?? "Your ballot was not accepted. Please try again.";
+  voterSession.confirm();
+  return null;
+}

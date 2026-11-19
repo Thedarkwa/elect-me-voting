@@ -35,7 +35,11 @@ function VotePage() {
     const res = data as { ok: boolean; error?: string; election_id?: string } | null;
     if (error || !res) return setError("Something went wrong. Please try again.");
     if (!res.ok) return setError(res.error ?? "That code can't be used.");
-    voterSession.set({ code, electionId: res.election_id!, selections: {} });
+    if (!res.election_id) return setError("We couldn't open your ballot. Please try again.");
+    const saved = voterSession.get();
+    const normalize = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const selections = saved && saved.electionId === res.election_id && normalize(saved.code) === normalize(code) ? saved.selections : {};
+    voterSession.set({ code, electionId: res.election_id, selections });
     navigate({ to: "/ballot" });
   }
 
