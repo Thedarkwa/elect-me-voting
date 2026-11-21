@@ -19,6 +19,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as BallotConfirmationRouteImport } from './routes/ballot_.confirmation'
 import { Route as BallotReviewRouteImport } from './routes/ballot_.review'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminElectionsIdRouteImport } from './routes/_authenticated/admin.elections.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +70,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminElectionsIdRoute =
+  AuthenticatedAdminElectionsIdRouteImport.update({
+    id: '/elections/$id',
+    path: '/elections/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/ballot/confirmation': typeof BallotConfirmationRoute
   '/ballot/review': typeof BallotReviewRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/elections/$id': typeof AuthenticatedAdminElectionsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
   '/ballot/confirmation': typeof BallotConfirmationRoute
   '/ballot/review': typeof BallotReviewRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/elections/$id': typeof AuthenticatedAdminElectionsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,6 +112,7 @@ export interface FileRoutesById {
   '/ballot_/confirmation': typeof BallotConfirmationRoute
   '/ballot_/review': typeof BallotReviewRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/elections/$id': typeof AuthenticatedAdminElectionsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/ballot/confirmation'
     | '/ballot/review'
     | '/admin/'
+    | '/admin/elections/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '/ballot/confirmation'
     | '/ballot/review'
     | '/admin'
+    | '/admin/elections/$id'
   id:
     | '__root__'
     | '/'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
     | '/ballot_/confirmation'
     | '/ballot_/review'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/elections/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,15 +236,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/elections/$id': {
+      id: '/_authenticated/admin/elections/$id'
+      path: '/elections/$id'
+      fullPath: '/admin/elections/$id'
+      preLoaderRoute: typeof AuthenticatedAdminElectionsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminElectionsIdRoute: typeof AuthenticatedAdminElectionsIdRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminElectionsIdRoute: AuthenticatedAdminElectionsIdRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =

@@ -56,7 +56,7 @@ function NewElection() {
     setBusy(true);
     const { data, error } = await supabase.from("elections").insert({ title, school_name: school || null }).select().single();
     setBusy(false);
-    if (error) return toast.error(friendly(error));
+    if (error) { toast.error(friendly(error)); return; }
     await logAction("create_election", { election_id: data.id });
     setOpen(false);
     void navigate({ to: "/admin/elections/$id", params: { id: data.id } });
