@@ -83,7 +83,7 @@ function ElectionPage() {
       <section>
         <h2 className="text-xl font-bold">Turnout</h2>
         <div className="mt-3 grid grid-cols-3 gap-3">
-          {[["Codes issued", turnout.data?.["issued"]], ["Voted", turnout.data?.["voted"]], ["Turnout", turnout.data?.["issued"] ? `${Math.round(((turnout.data["voted"] ?? 0) / turnout.data["issued"]) * 100)}%` : "—"]].map(([l, v]) => (
+          {[["Codes issued", turnout.data?.["registered"]], ["Voted", turnout.data?.["ballots"]], ["Turnout", turnout.data?.["registered"] ? `${Math.round(((turnout.data["ballots"] ?? 0) / turnout.data["registered"]) * 100)}%` : "—"]].map(([l, v]) => (
             <div key={String(l)} className="rounded-xl border bg-card p-4 shadow-card"><p className="text-sm text-muted-foreground">{l}</p><p className="text-2xl font-bold tabular-nums">{v ?? 0}</p></div>
           ))}
         </div>
@@ -93,7 +93,7 @@ function ElectionPage() {
         <h2 className="text-xl font-bold">Positions & candidates</h2>
         {locked && <p className="text-sm text-muted-foreground">Positions and candidates are locked once voting has started. Set the status back to draft to edit.</p>}
         <div className="mt-4 space-y-4">
-          {q.data.positions.map((p) => (
+          {q.data!.positions.map((p) => (
             <div key={p.id} className="rounded-xl border bg-card p-4 shadow-card">
               <div className="flex items-center justify-between">
                 <p className="font-bold">{p.position_name}</p>
