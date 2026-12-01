@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Enter your voting code and cast your ballot in the school election." },
       { property: "og:title", content: "Elect Me — Vote in your school election" },
       { property: "og:description", content: "Enter your voting code and cast your ballot in the school election." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,

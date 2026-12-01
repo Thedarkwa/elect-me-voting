@@ -15,6 +15,8 @@ export const Route = createFileRoute("/vote")({
       { name: "description", content: "Verify your voting code to open your ballot." },
       { property: "og:title", content: "Enter your voting code — Elect Me" },
       { property: "og:description", content: "Verify your voting code to open your ballot." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: VotePage,

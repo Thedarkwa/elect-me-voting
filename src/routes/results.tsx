@@ -8,6 +8,8 @@ export const Route = createFileRoute("/results")({
       { name: "description", content: "Elect Me results page." },
       { property: "og:title", content: "Results — Elect Me" },
       { property: "og:description", content: "Elect Me results page." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

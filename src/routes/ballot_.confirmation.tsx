@@ -10,6 +10,8 @@ export const Route = createFileRoute("/ballot_/confirmation")({
       { name: "description", content: "See whether your Elect Me ballot was submitted." },
       { property: "og:title", content: "Voting confirmation — Elect Me" },
       { property: "og:description", content: "See whether your Elect Me ballot was submitted." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ConfirmationPage,

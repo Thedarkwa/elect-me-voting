@@ -12,7 +12,17 @@ import { Label } from "@/components/ui/label";
 import { fetchAdminElections, friendly, logAction } from "@/lib/admin";
 import { publicStatus, statusLabel } from "@/lib/election";
 
-export const Route = createFileRoute("/_authenticated/admin/")({ component: ElectionsPage });
+export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [
+    { title: "Manage elections — Elect Me" },
+    { name: "description", content: "Manage school elections and issue learner voting codes in Elect Me." },
+    { property: "og:title", content: "Manage elections — Elect Me" },
+    { property: "og:description", content: "Manage school elections and issue learner voting codes in Elect Me." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: ElectionsPage,
+});
 
 function ElectionsPage() {
   const elections = useQuery({ queryKey: ["admin-elections"], queryFn: fetchAdminElections });

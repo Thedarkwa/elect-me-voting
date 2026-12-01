@@ -15,6 +15,8 @@ export const Route = createFileRoute("/ballot_/review")({
       { name: "description", content: "Review your choices before submitting your school election ballot." },
       { property: "og:title", content: "Review your ballot — Elect Me" },
       { property: "og:description", content: "Review your choices before submitting your school election ballot." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: BallotReviewPage,

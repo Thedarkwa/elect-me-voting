@@ -12,7 +12,17 @@ import { CandidatePhoto } from "@/components/Brand";
 import { fetchAdminElection, friendly, logAction, toCsv } from "@/lib/admin";
 import { PHOTO_BUCKET, usePhotoUrls, type Candidate, type ElectionStatus } from "@/lib/election";
 
-export const Route = createFileRoute("/_authenticated/admin/elections/$id")({ component: ElectionPage });
+export const Route = createFileRoute("/_authenticated/admin/elections/$id")({
+  head: () => ({ meta: [
+    { title: "Election settings — Elect Me" },
+    { name: "description", content: "Manage candidates, voting schedules and turnout for your Elect Me election." },
+    { property: "og:title", content: "Election settings — Elect Me" },
+    { property: "og:description", content: "Manage candidates, voting schedules and turnout for your Elect Me election." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: ElectionPage,
+});
 
 const toLocal = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
 

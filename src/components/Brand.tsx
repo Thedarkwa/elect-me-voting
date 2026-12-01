@@ -1,12 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Vote } from "lucide-react";
+import logo from "@/assets/elect-me-logo.png.asset.json";
 
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className={`flex items-center gap-2 font-display text-lg font-bold ${light ? "text-primary-foreground" : "text-primary"}`}>
-      <span className="grid size-9 place-items-center rounded-lg bg-accent text-accent-foreground">
-        <Vote className="size-5" />
-      </span>
+      <img src={logo.url} alt="" className="h-9 w-14 shrink-0 object-contain" />
       Elect Me
     </Link>
   );

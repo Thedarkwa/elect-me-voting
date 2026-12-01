@@ -14,6 +14,8 @@ export const Route = createFileRoute("/ballot")({
       { name: "description", content: "Choose your candidates for each position on your Elect Me ballot." },
       { property: "og:title", content: "Choose candidates — Elect Me" },
       { property: "og:description", content: "Choose your candidates for each position on your Elect Me ballot." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: BallotPage,

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the in-progress learner ballot in tab-local storage, submit through the atomic ballot RPC, and replace the draft with a receipt flag on success so neither the code nor the selections remain in the tab.
+- Render app identity through the shared Brand component and keep its favicon derived from the same artwork, so learner and officer screens stay consistent.
