@@ -338,6 +338,7 @@ export type Database = {
         }[]
       }
       _client_key: { Args: Record<PropertyKey, never>; Returns: string }
+      approve_election_admin: { Args: { _user_id: string }; Returns: undefined }
       election_results: {
         Args: { _election_id: string }
         Returns: {
@@ -362,6 +363,16 @@ export type Database = {
         Returns: boolean
       }
       hash_code: { Args: { _code: string }; Returns: string }
+      list_election_accounts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          full_name: string
+          is_admin: boolean
+          registered_at: string
+          user_id: string
+        }[]
+      }
       submit_ballot: {
         Args: { _code: string; _selections: Json }
         Returns: Json

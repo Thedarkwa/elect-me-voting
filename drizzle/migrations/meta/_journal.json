@@ -15,6 +15,13 @@
       "when": 1796115668589,
       "tag": "0001_restrict_candidate_photo_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796117385206,
+      "tag": "0002_election_admin_approvals",
+      "breakpoints": true
     }
   ]
 }
