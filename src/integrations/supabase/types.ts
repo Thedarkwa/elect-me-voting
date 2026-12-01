@@ -21,6 +21,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           auth_user_id: string
           created_at?: string
@@ -43,6 +44,7 @@ export type Database = {
           details: Json | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -65,6 +67,7 @@ export type Database = {
           id: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           election_id: string
           id?: string
@@ -95,6 +98,7 @@ export type Database = {
           position_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           candidate_number?: number | null
           full_name: string
@@ -135,6 +139,7 @@ export type Database = {
           status: Database["public"]["Enums"]["election_status"]
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -167,6 +172,7 @@ export type Database = {
           id: string
           position_name: string
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           display_order?: number
@@ -197,6 +203,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -216,6 +223,7 @@ export type Database = {
           id: number
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           client_key: string
           created_at?: string
@@ -241,6 +249,7 @@ export type Database = {
           used_at: string | null
           voter_code_hash: string
         }
+        ComputedFields: never
         Insert: {
           code_hint?: string | null
           election_id: string
@@ -278,6 +287,7 @@ export type Database = {
           id: string
           position_id: string
         }
+        ComputedFields: never
         Insert: {
           ballot_id: string
           candidate_id: string
@@ -327,7 +337,7 @@ export type Database = {
           err: string
         }[]
       }
-      _client_key: { Args: never; Returns: string }
+      _client_key: { Args: Record<PropertyKey, never>; Returns: string }
       election_results: {
         Args: { _election_id: string }
         Returns: {
