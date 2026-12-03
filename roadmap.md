@@ -1,11 +1,11 @@
 # Learner ballot
 
-- [ ] Select one candidate per position and retain choices while editing.
-- [ ] Review choices and confirm final submission.
-- [ ] Show a private confirmation after acceptance and verify the full flow.
+- [x] Select one candidate per position and retain choices while editing.
+- [x] Review choices and confirm final submission.
+- [x] Show a private confirmation after acceptance and verify the full flow.
 
-# Election admin approvals
+# Election admin sign-ups
 
-- [ ] Let existing admins approve self-registered officer accounts, with three admins in total.
-- [ ] Show a waiting-for-approval screen for unapproved accounts.
-- [ ] Test permissions and the three-admin limit, and verify approval through the app.
+- [x] Automatically grant admin access to officer sign-ups until there are three admins in total.
+- [x] Keep email confirmation and admin approval out of the sign-up flow, and close sign-ups when full.
+- [x] Test automatic access and the three-admin limit, then verify sign-up through the app.

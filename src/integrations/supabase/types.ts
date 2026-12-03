@@ -339,6 +339,10 @@ export type Database = {
       }
       _client_key: { Args: Record<PropertyKey, never>; Returns: string }
       approve_election_admin: { Args: { _user_id: string }; Returns: undefined }
+      election_admin_signup_open: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       election_results: {
         Args: { _election_id: string }
         Returns: {

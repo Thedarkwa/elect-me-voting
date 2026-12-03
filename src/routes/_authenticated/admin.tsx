@@ -50,7 +50,7 @@ function AdminLayout() {
         ) : admin.data ? <Outlet /> : (
           <div className="mx-auto max-w-lg py-10 text-center">
             <h1 className="text-2xl font-bold">No admin access</h1>
-            <p className="mt-2 text-muted-foreground">Your account isn’t an election officer. Ask the main officer to grant you access.</p>
+            <p className="mt-2 text-muted-foreground">This account does not have one of the three election admin places.</p>
           </div>
         )}
       </main>

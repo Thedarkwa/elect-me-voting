@@ -8,6 +8,12 @@ export async function fetchIsAdmin() {
   return data === true;
 }
 
+export async function fetchAdminSignupOpen() {
+  const { data, error } = await supabase.rpc("election_admin_signup_open");
+  if (error) throw error;
+  return data === true;
+}
+
 export async function fetchAdminElections() {
   const { data, error } = await supabase.from("elections").select("*").order("created_at", { ascending: false });
   if (error) throw error;
@@ -37,6 +43,7 @@ export async function logAction(action: string, details: Record<string, unknown>
 export function friendly(error: { message?: string } | null | undefined) {
   const m = error?.message ?? "Something went wrong.";
   if (m.includes("locked once voting")) return "Positions and candidates are locked once voting has started.";
+  if (m.includes("All three election admin places")) return "All three election admin places are filled. New admin sign-ups are closed.";
   return m;
 }
 
