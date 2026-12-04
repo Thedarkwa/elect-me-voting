@@ -36,37 +36,37 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <section className="bg-hero-sky text-primary">
-        <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <header className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 sm:flex sm:justify-between">
           <Brand />
           <Link to="/auth" className="text-sm text-primary/70 hover:text-primary">Admin</Link>
         </header>
 
-        <div className="mx-auto max-w-6xl px-6 pb-12 pt-8 md:pt-12">
+        <div className="mx-auto max-w-6xl px-5 pb-3 pt-2">
           {isLoading ? (
             <div className="h-40 animate-pulse rounded-xl bg-primary/10" />
           ) : election ? (
             <div className="max-w-3xl">
-              <div className="mb-5 flex flex-wrap items-center gap-3">
-                {election.school_name && <span className="text-sm font-medium uppercase tracking-widest text-secondary">{election.school_name}</span>}
-                <Badge variant={st === "ongoing" ? "success" : st === "closed" ? "destructive" : "warning"}>{statusLabel[st!]}</Badge>
+              <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex">
+                {election.school_name && <span className="min-w-0 truncate text-xs font-medium uppercase tracking-widest text-secondary">{election.school_name}</span>}
+                {st && <Badge className="shrink-0" variant={st === "ongoing" ? "success" : st === "closed" ? "destructive" : "warning"}>{statusLabel[st]}</Badge>}
               </div>
-              <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{election.title}</h1>
-              <p className="mt-5 max-w-xl text-lg text-primary/75">
+              <h1 className="text-3xl font-extrabold leading-tight md:text-4xl">{election.title}</h1>
+              <p className="mt-2 max-w-xl text-sm text-primary/75">
                 {election.description ?? "Welcome! Your voice matters — make it count."}
               </p>
               {(election.start_time || election.end_time) && (
-                <p className="mt-4 flex items-center gap-2 text-sm text-primary/70">
-                  <CalendarClock className="size-4" />
+                <p className="mt-2 flex items-center gap-2 text-xs text-primary/70">
+                  <CalendarClock className="size-4 shrink-0" />
                   {election.start_time && new Date(election.start_time).toLocaleString()}
                   {election.end_time && ` — ${new Date(election.end_time).toLocaleString()}`}
                 </p>
               )}
-              <div className="mt-10 flex flex-wrap gap-3">
+              <div className="mt-3 flex flex-wrap gap-3">
                 {st === "ongoing" && (
-                  <Button asChild variant="hero" size="xl"><Link to="/vote">Start Voting</Link></Button>
+                  <Button asChild variant="hero" size="lg"><Link to="/vote">Start Voting</Link></Button>
                 )}
                 {st === "closed" && election.results_published && (
-                  <Button asChild variant="hero" size="xl"><Link to="/results">See final results</Link></Button>
+                  <Button asChild variant="hero" size="lg"><Link to="/results">See final results</Link></Button>
                 )}
                 {st !== "ongoing" && !(st === "closed" && election.results_published) && (
                   <p className="rounded-lg bg-card px-4 py-3 text-card-foreground/80 shadow-card">
@@ -77,30 +77,30 @@ function Index() {
             </div>
           ) : (
             <div className="max-w-2xl">
-              <h1 className="text-4xl font-extrabold md:text-6xl">School elections, made simple.</h1>
-              <p className="mt-5 text-lg text-primary/75">There's no election running right now. Check back soon.</p>
+              <h1 className="text-3xl font-extrabold md:text-4xl">School elections, made simple.</h1>
+              <p className="mt-2 text-sm text-primary/75">There's no election running right now. Check back soon.</p>
             </div>
           )}
         </div>
 
-        <img src={heroArt.url} alt={heroAlt} className="w-full" />
+        <img src={heroArt.url} alt={heroAlt} className="h-[clamp(7rem,25svh,12rem)] w-full object-contain object-bottom" />
       </section>
 
-      <section className="relative z-10 mx-auto mt-6 grid max-w-6xl gap-4 px-6 md:-mt-12 md:grid-cols-3">
+      <section className="mx-auto mt-3 grid max-w-6xl gap-2 px-5 sm:grid-cols-3">
         {steps.map((s, i) => (
-          <div key={s.title} className="rounded-xl bg-card p-6 shadow-card">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full bg-muted text-secondary"><s.icon className="size-5" /></span>
-              <span className="font-display text-sm font-bold text-muted-foreground">Step {i + 1}</span>
+          <div key={s.title} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 rounded-lg bg-card p-3 shadow-card sm:block">
+            <div className="row-span-2 flex items-center gap-2 sm:mb-2">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-secondary"><s.icon className="size-4" /></span>
+              <span className="hidden font-display text-xs font-bold text-muted-foreground sm:inline">Step {i + 1}</span>
             </div>
-            <h3 className="text-lg font-bold">{s.title}</h3>
-            <p className="mt-1 text-muted-foreground">{s.text}</p>
+            <h3 className="min-w-0 text-sm font-bold">{s.title}</h3>
+            <p className="min-w-0 text-xs text-muted-foreground sm:mt-1">{s.text}</p>
           </div>
         ))}
       </section>
 
-      <footer className="mx-auto flex max-w-6xl items-center gap-2 px-6 py-12 text-sm text-muted-foreground">
-        <ShieldCheck className="size-4 text-success" /> Your ballot is anonymous. Nobody can see who you voted for.
+      <footer className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 text-xs text-muted-foreground">
+        <ShieldCheck className="size-4 shrink-0 text-success" /> Your ballot is anonymous. Nobody can see who you voted for.
       </footer>
     </div>
   );
