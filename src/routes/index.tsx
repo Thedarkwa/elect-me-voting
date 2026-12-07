@@ -22,9 +22,9 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  { icon: KeyRound, title: "Enter your code", text: "Use the voting code your election officer gave you." },
-  { icon: ListChecks, title: "Pick candidates", text: "Choose one candidate for each position." },
-  { icon: CheckCircle2, title: "Review & submit", text: "Check your choices, then submit. Votes are final." },
+  { icon: KeyRound, title: "Enter your code", text: "The code your election officer gave you." },
+  { icon: ListChecks, title: "Pick candidates", text: "Choose one candidate per position." },
+  { icon: CheckCircle2, title: "Review & submit", text: "Check your choices, then submit." },
 ];
 
 const heroAlt = "Students queue outside a schoolhouse to drop ballots into a voting box.";
@@ -36,40 +36,40 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <section className="bg-hero-sky text-primary">
-        <header className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 sm:flex sm:justify-between">
+        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2">
           <Brand />
           <Link to="/auth" className="text-sm text-primary/70 hover:text-primary">Admin</Link>
         </header>
 
-        <div className="mx-auto max-w-6xl px-5 pb-3 pt-2">
+        <div className="mx-auto max-w-6xl px-5 pb-1">
           {isLoading ? (
-            <div className="h-40 animate-pulse rounded-xl bg-primary/10" />
+            <div className="h-24 animate-pulse rounded-xl bg-primary/10" />
           ) : election ? (
             <div className="max-w-3xl">
-              <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex">
-                {election.school_name && <span className="min-w-0 truncate text-xs font-medium uppercase tracking-widest text-secondary">{election.school_name}</span>}
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                {election.school_name && <span className="min-w-0 truncate text-[11px] font-medium uppercase tracking-widest text-secondary">{election.school_name}</span>}
                 {st && <Badge className="shrink-0" variant={st === "ongoing" ? "success" : st === "closed" ? "destructive" : "warning"}>{statusLabel[st]}</Badge>}
               </div>
-              <h1 className="text-3xl font-extrabold leading-tight md:text-4xl">{election.title}</h1>
-              <p className="mt-2 max-w-xl text-sm text-primary/75">
+              <h1 className="font-display text-2xl font-extrabold leading-tight md:text-3xl">{election.title}</h1>
+              <p className="mt-1 max-w-xl text-sm text-primary/75">
                 {election.description ?? "Welcome! Your voice matters — make it count."}
               </p>
               {(election.start_time || election.end_time) && (
-                <p className="mt-2 flex items-center gap-2 text-xs text-primary/70">
-                  <CalendarClock className="size-4 shrink-0" />
+                <p className="mt-1 flex items-center gap-1.5 text-[11px] text-primary/70">
+                  <CalendarClock className="size-3.5 shrink-0" />
                   {election.start_time && new Date(election.start_time).toLocaleString()}
                   {election.end_time && ` — ${new Date(election.end_time).toLocaleString()}`}
                 </p>
               )}
-              <div className="mt-3 flex flex-wrap gap-3">
+              <div className="mt-2 flex flex-wrap items-center gap-2">
                 {st === "ongoing" && (
-                  <Button asChild variant="hero" size="lg"><Link to="/vote">Start Voting</Link></Button>
+                  <Button asChild variant="hero"><Link to="/vote">Start Voting</Link></Button>
                 )}
                 {st === "closed" && election.results_published && (
-                  <Button asChild variant="hero" size="lg"><Link to="/results">See final results</Link></Button>
+                  <Button asChild variant="hero"><Link to="/results">See final results</Link></Button>
                 )}
                 {st !== "ongoing" && !(st === "closed" && election.results_published) && (
-                  <p className="rounded-lg bg-card px-4 py-3 text-card-foreground/80 shadow-card">
+                  <p className="rounded-lg bg-card px-3 py-2 text-xs text-card-foreground/80 shadow-card">
                     {st === "closed" ? "Voting has ended. Results will be announced soon." : st === "paused" ? "Voting is paused for now. Please check back shortly." : "Voting hasn't started yet. Check back when it opens."}
                   </p>
                 )}
@@ -77,30 +77,31 @@ function Index() {
             </div>
           ) : (
             <div className="max-w-2xl">
-              <h1 className="text-3xl font-extrabold md:text-4xl">School elections, made simple.</h1>
-              <p className="mt-2 text-sm text-primary/75">There's no election running right now. Check back soon.</p>
+              <h1 className="font-display text-2xl font-extrabold md:text-3xl">School elections, made simple.</h1>
+              <p className="mt-1 text-sm text-primary/75">There's no election running right now. Check back soon.</p>
             </div>
           )}
         </div>
 
-        <img src={heroArt.url} alt={heroAlt} className="h-[clamp(7rem,25svh,12rem)] w-full object-contain object-bottom" />
+        <div className="hero-band relative w-full overflow-hidden">
+          <img src={heroArt.url} alt={heroAlt} className="absolute bottom-0 left-0 h-auto w-full" />
+        </div>
       </section>
 
-      <section className="mx-auto mt-3 grid max-w-6xl gap-2 px-5 sm:grid-cols-3">
-        {steps.map((s, i) => (
-          <div key={s.title} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 rounded-lg bg-card p-3 shadow-card sm:block">
-            <div className="row-span-2 flex items-center gap-2 sm:mb-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-secondary"><s.icon className="size-4" /></span>
-              <span className="hidden font-display text-xs font-bold text-muted-foreground sm:inline">Step {i + 1}</span>
+      <section className="mx-auto mt-2 grid max-w-6xl gap-2 px-5 sm:grid-cols-3">
+        {steps.map((s) => (
+          <div key={s.title} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg bg-card p-2 shadow-card">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-secondary"><s.icon className="size-3.5" /></span>
+            <div className="min-w-0">
+              <h3 className="min-w-0 truncate text-xs font-bold">{s.title}</h3>
+              <p className="min-w-0 truncate text-[11px] text-muted-foreground">{s.text}</p>
             </div>
-            <h3 className="min-w-0 text-sm font-bold">{s.title}</h3>
-            <p className="min-w-0 text-xs text-muted-foreground sm:mt-1">{s.text}</p>
           </div>
         ))}
       </section>
 
-      <footer className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 text-xs text-muted-foreground">
-        <ShieldCheck className="size-4 shrink-0 text-success" /> Your ballot is anonymous. Nobody can see who you voted for.
+      <footer className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-2 text-[11px] text-muted-foreground">
+        <ShieldCheck className="size-3.5 shrink-0 text-success" /> Your ballot is anonymous. Nobody can see who you voted for.
       </footer>
     </div>
   );

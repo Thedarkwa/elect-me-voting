@@ -193,3 +193,10 @@
     letter-spacing: 0.12em;
   }
 }
+
+/* Home hero: the illustration spans the full width, bottom-anchored, so the
+   scene reaches both edges and only the empty sky above it is cropped on short
+   screens. Height tracks the artwork's band ratio (1440x490) and the viewport. */
+.hero-band {
+  height: min(34vw, 54svh);
+}
