@@ -123,7 +123,7 @@
   --gradient-hero: radial-gradient(120% 90% at 85% 0%, oklch(0.5 0.19 262 / 0.55), transparent 60%), radial-gradient(80% 70% at 0% 100%, oklch(0.68 0.12 190 / 0.35), transparent 60%), oklch(0.22 0.07 262);
   --hero-sky: oklch(0.9309 0.0186 227.3);
   --shadow-card: 0 1px 2px oklch(0.22 0.05 262 / 0.06), 0 12px 32px -16px oklch(0.22 0.05 262 / 0.25);
-  --shadow-card-hover: 0 2px 4px oklch(0.22 0.05 262 / 0.08), 0 22px 44px -18px oklch(0.22 0.05 262 / 0.34);
+  --shadow-card-hover: 0 4px 10px oklch(0.22 0.05 262 / 0.10), 0 28px 54px -20px oklch(0.22 0.05 262 / 0.42);
   --shadow-selected: 0 0 0 3px oklch(0.68 0.12 190), 0 18px 40px -18px oklch(0.68 0.12 190 / 0.7);
 }
 
