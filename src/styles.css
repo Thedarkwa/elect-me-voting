@@ -145,3 +145,51 @@
 @layer base {
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
+
+/*
+ * Voting code slips. The sheet is portalled onto <body> and hidden on screen;
+ * printing reveals only it, so an officer's screen never reaches the printer.
+ * Print is black-on-white on purpose: a dark theme must not print dark-on-dark.
+ */
+#voting-code-slips { display: none; }
+
+@media print {
+  @page { margin: 10mm; }
+
+  html, body { background: #fff !important; }
+
+  body > *:not(#voting-code-slips) { display: none !important; }
+
+  #voting-code-slips { display: block; color: #000; }
+
+  #voting-code-slips ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #voting-code-slips li {
+    border: 0.4mm dashed #555;
+    border-radius: 2mm;
+    padding: 4mm 5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #voting-code-slips .slip-label {
+    display: block;
+    font: 600 9pt/1.2 system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #voting-code-slips .slip-code {
+    display: block;
+    margin-top: 2mm;
+    font: 700 20pt/1.1 ui-monospace, "Courier New", monospace;
+    letter-spacing: 0.12em;
+  }
+}

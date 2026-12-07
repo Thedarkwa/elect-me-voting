@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -138,6 +139,19 @@ function ElectionPage() {
           {codes.length > 0 && <><Button variant="outline" onClick={download}>Download CSV</Button><Button variant="outline" onClick={() => window.print()}>Print slips</Button></>}
         </div>
         {codes.length > 0 && <ul className="mt-3 grid grid-cols-2 gap-2 font-mono text-sm sm:grid-cols-4">{codes.map((c) => <li key={c.code} className="rounded border border-dashed p-2">{c.label}<br /><b>{c.code}</b></li>)}</ul>}
+        {codes.length > 0 && typeof document !== "undefined" && createPortal(
+          <div id="voting-code-slips">
+            <ul>
+              {codes.map((c) => (
+                <li key={c.code}>
+                  <span className="slip-label">{c.label}</span>
+                  <span className="slip-code">{c.code}</span>
+                </li>
+              ))}
+            </ul>
+          </div>,
+          document.body,
+        )}
       </section>
     </div>
   );
