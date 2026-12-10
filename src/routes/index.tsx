@@ -90,11 +90,11 @@ function Index() {
 
       <section className="mx-auto mt-2 grid max-w-6xl gap-2 px-5 sm:grid-cols-3">
         {steps.map((s) => (
-          <div key={s.title} className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg bg-card p-2 shadow-card ring-1 ring-transparent transition-[transform,box-shadow,ring-color] duration-200 hover:-translate-y-1 hover:shadow-card-hover hover:ring-secondary/40">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-secondary transition-colors group-hover:bg-secondary/25 group-hover:text-secondary"><s.icon className="size-3.5" /></span>
+          <div key={s.title} className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl bg-card p-3 shadow-card ring-1 ring-transparent transition-[transform,box-shadow,ring-color] duration-200 hover:-translate-y-1 hover:shadow-card-hover hover:ring-secondary/40">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-secondary transition-colors group-hover:bg-secondary/25 group-hover:text-secondary"><s.icon className="size-5" /></span>
             <div className="min-w-0">
-              <h3 className="min-w-0 truncate text-xs font-extrabold">{s.title}</h3>
-              <p className="min-w-0 truncate text-[11px] font-semibold text-muted-foreground">{s.text}</p>
+              <h3 className="min-w-0 text-base font-extrabold leading-tight">{s.title}</h3>
+              <p className="min-w-0 text-[13px] font-semibold leading-snug text-foreground/80">{s.text}</p>
             </div>
           </div>
         ))}
