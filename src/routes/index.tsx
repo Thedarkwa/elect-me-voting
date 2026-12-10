@@ -38,7 +38,7 @@ function Index() {
       <section className="bg-hero-sky text-primary">
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2">
           <Brand />
-          <Link to="/auth" className="text-sm text-primary/70 hover:text-primary">Admin</Link>
+          <Link to="/auth" className="text-sm font-bold text-primary/80 hover:text-primary">Admin</Link>
         </header>
 
         <div className="mx-auto max-w-6xl px-5 pb-1">
@@ -47,15 +47,15 @@ function Index() {
           ) : election ? (
             <div className="max-w-3xl">
               <div className="mb-1 flex flex-wrap items-center gap-2">
-                {election.school_name && <span className="min-w-0 truncate text-[11px] font-medium uppercase tracking-widest text-secondary">{election.school_name}</span>}
+                {election.school_name && <span className="min-w-0 truncate text-[11px] font-extrabold uppercase tracking-widest text-secondary">{election.school_name}</span>}
                 {st && <Badge className="shrink-0" variant={st === "ongoing" ? "success" : st === "closed" ? "destructive" : "warning"}>{statusLabel[st]}</Badge>}
               </div>
               <h1 className="font-display text-2xl font-extrabold leading-tight md:text-3xl">{election.title}</h1>
-              <p className="mt-1 max-w-xl text-sm text-primary/75">
+              <p className="mt-1 max-w-xl text-sm font-semibold text-primary/80">
                 {election.description ?? "Welcome! Your voice matters — make it count."}
               </p>
               {(election.start_time || election.end_time) && (
-                <p className="mt-1 flex items-center gap-1.5 text-[11px] text-primary/70">
+                <p className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-primary/75">
                   <CalendarClock className="size-3.5 shrink-0" />
                   {election.start_time && new Date(election.start_time).toLocaleString()}
                   {election.end_time && ` — ${new Date(election.end_time).toLocaleString()}`}
@@ -69,7 +69,7 @@ function Index() {
                   <Button asChild variant="hero"><Link to="/results">See final results</Link></Button>
                 )}
                 {st !== "ongoing" && !(st === "closed" && election.results_published) && (
-                  <p className="rounded-lg bg-card px-3 py-2 text-xs text-card-foreground/80 shadow-card">
+                  <p className="rounded-lg bg-card px-3 py-2 text-xs font-semibold text-card-foreground/90 shadow-card">
                     {st === "closed" ? "Voting has ended. Results will be announced soon." : st === "paused" ? "Voting is paused for now. Please check back shortly." : "Voting hasn't started yet. Check back when it opens."}
                   </p>
                 )}
@@ -78,7 +78,7 @@ function Index() {
           ) : (
             <div className="max-w-2xl">
               <h1 className="font-display text-2xl font-extrabold md:text-3xl">School elections, made simple.</h1>
-              <p className="mt-1 text-sm text-primary/75">There's no election running right now. Check back soon.</p>
+              <p className="mt-1 text-sm font-semibold text-primary/80">There's no election running right now. Check back soon.</p>
             </div>
           )}
         </div>
@@ -93,14 +93,14 @@ function Index() {
           <div key={s.title} className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg bg-card p-2 shadow-card ring-1 ring-transparent transition-[transform,box-shadow,ring-color] duration-200 hover:-translate-y-1 hover:shadow-card-hover hover:ring-secondary/40">
             <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-secondary transition-colors group-hover:bg-secondary/25 group-hover:text-secondary"><s.icon className="size-3.5" /></span>
             <div className="min-w-0">
-              <h3 className="min-w-0 truncate text-xs font-bold">{s.title}</h3>
-              <p className="min-w-0 truncate text-[11px] text-muted-foreground">{s.text}</p>
+              <h3 className="min-w-0 truncate text-xs font-extrabold">{s.title}</h3>
+              <p className="min-w-0 truncate text-[11px] font-semibold text-muted-foreground">{s.text}</p>
             </div>
           </div>
         ))}
       </section>
 
-      <footer className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-2 text-[11px] text-muted-foreground">
+      <footer className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-2 text-[11px] font-semibold text-muted-foreground">
         <ShieldCheck className="size-3.5 shrink-0 text-success" /> Your ballot is anonymous. Nobody can see who you voted for.
       </footer>
     </div>
