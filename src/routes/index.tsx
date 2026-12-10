@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  { icon: KeyRound, title: "Enter your code", text: "The code your election officer gave you." },
+  { icon: KeyRound, title: "Enter your code", text: "From your election officer." },
   { icon: ListChecks, title: "Pick candidates", text: "Choose one candidate per position." },
   { icon: CheckCircle2, title: "Review & submit", text: "Check your choices, then submit." },
 ];
@@ -63,10 +63,10 @@ function Index() {
               )}
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {st === "ongoing" && (
-                  <Button asChild variant="hero"><Link to="/vote">Start Voting</Link></Button>
+                  <Button asChild variant="hero" className="h-14 rounded-xl px-9 text-lg font-extrabold"><Link to="/vote">Start Voting</Link></Button>
                 )}
                 {st === "closed" && election.results_published && (
-                  <Button asChild variant="hero"><Link to="/results">See final results</Link></Button>
+                  <Button asChild variant="hero" className="h-14 rounded-xl px-9 text-lg font-extrabold"><Link to="/results">See final results</Link></Button>
                 )}
                 {st !== "ongoing" && !(st === "closed" && election.results_published) && (
                   <p className="rounded-lg bg-card px-3 py-2 text-xs font-semibold text-card-foreground/90 shadow-card">
