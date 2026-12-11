@@ -78,6 +78,26 @@ function ElectionPage() {
             {e.results_published ? "Unpublish results" : "Publish results"}
           </Button>
         </div>
+        {!locked && (
+          <form key={`${e.title}|${e.school_name}|${e.description}`} className="mt-5 grid gap-3 rounded-xl border bg-card p-4 shadow-card"
+            onSubmit={(ev) => {
+              ev.preventDefault();
+              const f = new FormData(ev.currentTarget);
+              const title = String(f.get("title") ?? "").trim();
+              if (!title) { toast.error("Please give the election a title."); return; }
+              const text = (k: string) => String(f.get(k) ?? "").trim() || null;
+              void run(supabase.from("elections").update({ title, school_name: text("school"), description: text("description") }).eq("id", id), "edit_election").then((ok) => ok && toast.success("Election details saved"));
+            }}>
+            <p className="font-bold">Election details</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5"><Label htmlFor="title">Title</Label><Input id="title" name="title" defaultValue={e.title} required /></div>
+              <div className="space-y-1.5"><Label htmlFor="school">School name</Label><Input id="school" name="school" defaultValue={e.school_name ?? ""} /></div>
+            </div>
+            <div className="space-y-1.5"><Label htmlFor="description">Description</Label><Textarea id="description" name="description" rows={3} defaultValue={e.description ?? ""} /></div>
+            <Button type="submit" variant="outline" className="justify-self-start">Save details</Button>
+          </form>
+        )}
+        {locked && <p className="mt-3 text-sm text-muted-foreground">Set the status to draft to edit the election details, positions and candidates.</p>}
         <form key={`${e.start_time}${e.end_time}`} className="mt-5 grid gap-3 rounded-xl border bg-card p-4 shadow-card sm:grid-cols-[1fr_1fr_auto] sm:items-end"
           onSubmit={(ev) => {
             ev.preventDefault();
@@ -102,7 +122,6 @@ function ElectionPage() {
 
       <section>
         <h2 className="text-xl font-bold">Positions & candidates</h2>
-        {locked && <p className="text-sm text-muted-foreground">Positions and candidates are locked once voting has started. Set the status back to draft to edit.</p>}
         <div className="mt-4 space-y-4">
           {q.data!.positions.map((p) => (
             <div key={p.id} className="rounded-xl border bg-card p-4 shadow-card">
